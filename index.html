@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IST_give_up_and_die</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Brutal Glitch Animation */
+    .glitch {
+      position: relative;
+      color: #dc2626;
+      font-weight: 900;
+    }
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+      clip: rect(0, 900px, 0, 0);
+    }
+    .glitch::before {
+      left: 2px;
+      text-shadow: -2px 0 red;
+      animation: glitch 2s infinite linear alternate-reverse;
+    }
+    .glitch::after {
+      left: -2px;
+      text-shadow: -2px 0 #0ff;
+      animation: glitch 3s infinite linear alternate-reverse;
+    }
+    @keyframes glitch {
+      0% { clip: rect(44px, 9999px, 56px, 0); }
+      10% { clip: rect(12px, 9999px, 72px, 0); }
+      20% { clip: rect(64px, 9999px, 96px, 0); }
+      30% { clip: rect(24px, 9999px, 36px, 0); }
+      40% { clip: rect(80px, 9999px, 92px, 0); }
+      50% { clip: rect(8px, 9999px, 20px, 0); }
+      60% { clip: rect(44px, 9999px, 60px, 0); }
+      70% { clip: rect(32px, 9999px, 44px, 0); }
+      80% { clip: rect(12px, 9999px, 28px, 0); }
+      90% { clip: rect(72px, 9999px, 88px, 0); }
+      100% { clip: rect(20px, 9999px, 40px, 0); }
+    }
+  </style>
+</head>
+<body class="bg-black text-white font-mono">
+  <div class="max-w-5xl mx-auto p-6 text-center">
+    <!-- Team Name -->
+    <h1 class="glitch text-6xl mb-6" data-text="IST_give_up_and_die">IST_give_up_and_die</h1>
+    <p class="text-gray-300 mb-12 text-lg">We are the nightmare team from IST. <br>Give up now, or suffer defeat.</p>
+
+    <!-- Members Section -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+      <!-- Member 1 -->
+      <div class="bg-zinc-900 rounded-2xl shadow-xl p-6 hover:scale-105 transition">
+        <img src="shakhawat.jpeg" alt="Shakhawat Hossain" class="w-40 h-40 mx-auto rounded-full mb-4 border-4 border-red-600">
+        <h2 class="text-2xl font-bold text-red-500">Shakhawat Hossain</h2>
+        <p class="text-gray-400 italic mb-2">Position: The Brain</p>
+        <p class="text-gray-300 text-sm">
+          Expertise: Reverse engineer & binary executioner. Smashes stacks, bends memory, and rips binaries apart until they scream. 
+        </p>
+      </div>
+
+      <!-- Member 2 -->
+      <div class="bg-zinc-900 rounded-2xl shadow-xl p-6 hover:scale-105 transition">
+        <img src="bushra.png" alt="Syeda Bushra" class="w-40 h-40 mx-auto rounded-full mb-4 border-4 border-red-600">
+        <h2 class="text-2xl font-bold text-red-500">Syeda Bushra</h2>
+        <p class="text-gray-400 italic mb-2">Position: The Witch</p>
+        <p class="text-gray-300 text-sm">
+          Expertise: Curses problems into submission. From brutal algorithms to dark contests, no challenge survives her witchcraft of code. 
+        </p>
+      </div>
+
+      <!-- Member 3 -->
+      <div class="bg-zinc-900 rounded-2xl shadow-xl p-6 hover:scale-105 transition">
+        <img src="mim.png" alt="Jannatul Ferdoush Mim" class="w-40 h-40 mx-auto rounded-full mb-4 border-4 border-red-600">
+        <h2 class="text-2xl font-bold text-red-500">Jannatul Ferdoush Mim</h2>
+        <p class="text-gray-400 italic mb-2">Position: The Silent Blade</p>
+        <p class="text-gray-300 text-sm">
+          Expertise: Calm and precise programmer. Cuts down problems swiftly and leaves nothing but silence in the aftermath. 
+        </p>
+      </div>
+    </div>
+
+    <!-- Hire Us Button -->
+    <button id="slayBtn" 
+       class="px-8 py-4 text-xl font-bold rounded-xl bg-red-600 hover:bg-red-700 transition shadow-lg">
+       Hire us to slay you
+    </button>
+  </div>
+
+  <script>
+    const btn = document.getElementById("slayBtn");
+    btn.addEventListener("click", () => {
+      alert("Too late... you are already slain 💀");
+      setTimeout(() => {
+        window.location.href = "mailto:yourteam@email.com";
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
